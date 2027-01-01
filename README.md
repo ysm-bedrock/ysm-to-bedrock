@@ -1,86 +1,154 @@
 # YSM to Bedrock Converter
 
-YSM to Bedrock Converter is a web tool that takes a [Yes Steve Model](https://modrinth.com/mod/yes-steve-model) (YSM) model and turns it into a resource pack you can use in Minecraft Bedrock Edition. **The tool is completely free to use, and everything runs on your own device.**
+**No mod. No PC. Works with Actions & Stuff.**
 
-**Note: This repository is only used for issue tracking. YSM to Bedrock Converter is closed source, so no source code lives here and pull requests are not accepted.**
+YSM to Bedrock Converter is a free web tool that turns a [Yes Steve Model](https://modrinth.com/mod/yes-steve-model) (YSM) into a pack for Minecraft Bedrock Edition: the model, its textures and its animations, with no mod needed. It runs in your browser, on a computer or a phone, and your models stay on your device.
 
-## Why does it exist?
+👉 **Use it here: [asakiyuki.com/ysm-converter](https://www.asakiyuki.com/ysm-converter)** ([Tiếng Việt](https://www.asakiyuki.com/vi/ysm-converter))
 
-Yes Steve Model is a mod for Minecraft Java Edition that lets players use custom player models with their own animations. Bedrock Edition can't run Java mods, so those models can't be used there directly. This tool exists to bring them to Bedrock players by converting them into a normal Bedrock resource pack, with no mods needed.
+> [!NOTE]
+> This repository is only used for issue tracking. The converter is closed source, so no source code lives here and pull requests are not accepted.
+
+> [!WARNING]
+> Everything is still in testing: packs for one player, multiplayer add-ons, NPCs, totems, and playing next to Actions & Stuff. Some of it may look wrong or not work, so make a copy of your world before you add a pack, and [tell me what goes wrong](#reporting-issues).
+
+## Features
+
+- **Open `.zip` YSM projects in, Bedrock packs out.** You get a `.mcpack` (resource pack), or a `.mcaddon` (resource pack and behavior pack in one file) when the pack needs one.
+- **Model, textures and animations.** The model, all its textures, the first-person arms, held items and the main animations: standing, walking, running, sneaking, jumping, swimming, flying, climbing, gliding, riding, sleeping, swinging and using items, with the poses made for a single item. Anything a model lacks comes from YSM's own animations.
+- **Emotes and model menus in game.** The model's own menus (size, glasses, hats...) and its emotes move to the pack settings in game. Pick an emote there, then use any emote of the game to play it, or search your inventory for "emote". Dyes, crafting materials like feathers or paper, pottery sherds and candles each say which emote they play: hold one, or keep it in hotbar slot 9, and use any emote.
+- **Extras from the model.** Its sounds, arrow, trident, fishing bobber, boat and minecart come along too.
+- **Works with Actions & Stuff.** Your model keeps its own animations, and the 3D items of Actions & Stuff sit in its hands, in first person too. See [Actions & Stuff](#actions--stuff).
+- **Multiplayer.** Turn on **Multiplayer: everyone chooses their own model** to get an add-on where every player chooses a model and everyone sees it.
+- **NPCs (beta).** Any model can be an NPC: a character with a spawn egg, its own menu, moods, gifts, emotes and commands. It follows its friends and does not spawn by itself in nature.
+- **Several models in one pack.** One pack holds up to 10 models, for you and for NPCs.
+- **Translate Chinese to English.** Emote names, menus and names can be translated for you (see [Privacy](#privacy)).
+- **Recent models.** The last models you converted stay in your browser, so you can open them again. You can clear them there.
+
+Want a 3D totem of your model? Try the [YSM Totem Generator](https://www.asakiyuki.com/ysm-totem) on the same site.
+
+## How to use it
+
+1. Open the [converter](https://www.asakiyuki.com/ysm-converter), press **Add models** and choose your Yes Steve Model files, as open `.zip` projects.
+2. If the menus and emote names are in Chinese, turn on **Translate Chinese to English**.
+3. Under **Who wears it**, choose who gets each model: you, or an **NPC** with a name, a behavior and lines that you choose.
+4. Pick the texture the model starts with, read its license, then tick **I have the right to use this model and will follow its license**.
+5. Press **Download .mcpack**. With an NPC it says **Download .mcaddon**: a resource pack and a behavior pack in one file.
+6. Import the file:
+   - **Windows:** double-click it.
+   - **Android:** open it from your downloads or a file manager and pick Minecraft.
+   - **iPhone / iPad:** tap and hold it in the Files app, choose Share, then Minecraft.
+7. Turn it on under **Settings > Global Resources**. A `.mcaddon` is turned on in the world's settings instead, under Resource Packs and Behavior Packs.
+
+### Supported platforms
+
+| Platform | Supported |
+| --- | --- |
+| Windows | ✅ |
+| Android | ✅ |
+| iPhone / iPad | ✅ |
+| Consoles | ❌ Consoles have no way to import a pack file |
+| Java Edition | ❌ On Java, use the Yes Steve Model mod itself |
+
+The packs are made for an up-to-date Minecraft Bedrock.
+
+## Actions & Stuff
+
+Converted packs work next to Actions & Stuff, for the most part:
+
+- Put the YSM pack **above** Actions & Stuff in the pack list. Below it, the face of your own skin can show through the model.
+- This is still being tested, and a new version of Actions & Stuff can put items a little out of place.
+- If you converted your model a while ago, convert it again to get this.
+
+## What is left out
+
+- Other vehicles and custom functions are not converted.
+- Particles look like the closest ones of Bedrock.
+- Your armor, elytra and cape are hidden, because they are cut for the vanilla body.
+- Flying starts with a moment of the jump animation: Bedrock does not tell packs about it, so the pack works it out from how you move.
+- The boat stands still, because the game does not animate boats.
+- A long song keeps playing when the emote is over.
+- Arrows and vehicles change for everyone, mobs included.
+- Without Multiplayer, a `.mcpack` only changes how you look on your own screen. Other players keep their skins and armor.
 
 ## Privacy
 
-Everything is processed locally on your own device. Your models and files are never uploaded to a server, and no personal data is collected.
+Models are converted on your own device and are never uploaded to a server. The only exception is **Translate Chinese to English**: when you turn it on, your browser sends the model's labels (emotes, menus and names) to MyMemory, an online translation service.
 
 ## Models, licenses and responsibility
 
-- **Open models only.** The converter only accepts open `.zip` YSM projects. Encrypted `.ysm` files are no longer accepted, to protect the paid work of YSM creators. Models marked **All Rights Reserved** are refused too: please don't ask for an exception, ask the author instead.
-- **The models belong to their authors.** This tool only converts the format, like a translation layer. It is not affiliated with any model author. When you share a converted model, credit its author, not this tool.
-- **You are responsible for what you convert and share.** Before you convert a model, make sure you have the right to use it and that you follow its license. Even an open `.zip` can be misused, since anyone can edit its license, and no tool that runs in a browser can stop that. Whoever converts and shares a model is responsible for it.
+- **Open models only.** The converter only accepts open `.zip` YSM projects. Encrypted `.ysm` files are refused, even when renamed to `.zip`, to protect the paid work of YSM creators. The converter does not decrypt models.
+- **All Rights Reserved models are refused.** I don't want to get into trouble over somebody else's work, so please don't ask for an exception. Ask the author for a version with an open license instead.
+- **The models belong to their authors.** This tool only converts the format, like a translation layer, and is not affiliated with any model author. When you share a converted model, credit its author, not this tool.
+- **You are responsible for what you convert and share.** Before you download a pack, confirm that you have the right to use the model and that you follow its license.
 
-## About model protection
+If you are a model author and have a concern, please [open an issue](https://github.com/ysm-bedrock/ysm-to-bedrock/issues/new).
 
-This tool does not crack models, and it cannot protect them either. Cracking is something people do: the converter is closed source and only converts open projects, but no tool that runs in a browser can fully stop misuse.
+## When a model fails
 
-Any model that is shared or sold ends up on players' devices. Encryption only slows cracking down, it cannot stop it, and many cracking tools already exist that I have no way to stop.
+- **Refused for its license:** All Rights Reserved models are never converted. Ask the author for a version with an open license.
+- **"Encrypted .ysm model":** ask the author for the open `.zip` project.
+- **Warnings on the model's card:** they list what Bedrock cannot do, like particles. "No main animations found" means the model will stand still.
+- **Nothing changes in game:** check that the pack is active and near the top of the list. Every download is a new pack, so remove older copies.
+- **Translation stops:** MyMemory translates a limited amount of text per day, and ad or DNS blockers can stop it.
 
-Once a model is cracked, it is already open and out of anyone's control, this tool included, before anyone converts it to Bedrock. **Converting the format is not what leaks a model: whoever cracks and shares it is responsible for it.**
+## Reporting issues
 
-## Known Issues
-
-1. **Not compatible with Actions & Stuff**: _Converted packs don't work together with the Actions & Stuff add-on._
-2. **No multiplayer model support**: _The output is a resource pack, and resource packs are only processed on the client side, so your model can't be synced to other players in multiplayer._
-
-Please don't open new issues for these; they are known limitations.
-
-## Reporting Issues
-
-- 🐛 **Bug reports**: something doesn't convert correctly, the tool errors out, or the output pack doesn't work in Bedrock.
-- 💡 **Feature requests**: ideas or improvements for the converter.
+- 🐛 **Bug reports:** a model doesn't convert correctly, the tool errors out, or the pack looks wrong in game.
+- 💡 **Feature requests:** ideas or improvements for the converter.
 - ❓ **Questions** about using the tool.
 
-👉 [Open a new issue](https://github.com/AsakiYuki/ysm-to-bedrock-converter/issues/new). Before you do, please [search existing issues](https://github.com/AsakiYuki/ysm-to-bedrock-converter/issues?q=is%3Aissue) to avoid duplicates.
+👉 [Open a new issue](https://github.com/ysm-bedrock/ysm-to-bedrock/issues/new). Before you do, please [search existing issues](https://github.com/ysm-bedrock/ysm-to-bedrock/issues?q=is%3Aissue) to avoid duplicates.
 
 When reporting a bug, please include:
 
-- Your Minecraft Bedrock version and platform (Windows, Android, iOS, console…)
-- The model you tried to convert (or a link to it), if you can share it
+- Your Minecraft Bedrock version and platform (Windows, Android, iPhone or iPad)
+- The name of the model (or a link to it), if you can share it
+- Whether you used Multiplayer, an NPC or Actions & Stuff
 - What you expected to happen and what actually happened
 - Screenshots or error messages, if any
 
 ## FAQ
 
-**1. Is YSM to Bedrock Converter free?**
+**Is it free?**
 
-Yes. The website is completely free to use. You don't need to pay for anything to convert your models.
+Yes. The converter is completely free to use.
 
-**2. Is YSM to Bedrock Converter open source?**
+**Can I convert a `.ysm` file?**
 
-No. The source code is kept in a private repository and is not publicly available.
+No. Only open `.zip` projects are accepted. Ask the model's author for an open version.
 
-**3. Are my models uploaded anywhere?**
+**Where can I find YSM models?**
 
-No. The conversion runs entirely on your device, so your files never leave it. No data about you or your models is collected.
+Many are shared in the [YSM community Discord](https://discord.gg/ysm-team).
 
-**4. Can I convert an encrypted `.ysm` file?**
+**Does it work on Minecraft PE (Android or iOS)?**
 
-No. Only open `.zip` projects are accepted (see [Models, licenses and responsibility](#models-licenses-and-responsibility)). Ask the model's author for an open version.
+Yes. The pack works in Bedrock on Android, iPhone, iPad and Windows, and the converter runs in a phone browser too.
 
-**5. My model was leaked. Was it this converter?**
+**Can other players see my model?**
 
-No. The converter doesn't accept encrypted models, and a model can only reach it after someone has already cracked it or shared it openly. See [About model protection](#about-model-protection).
+Not with a `.mcpack`: it only changes your own screen. Turn on **Multiplayer** to get an add-on where every player chooses a model and everyone sees it. An NPC's packs belong to the world too, so everyone who plays there gets them.
 
-**6. Can I send a pull request?**
+**Does it work with Actions & Stuff?**
 
-No. This repository only contains this README, so pull requests are not accepted. Please open an issue instead.
+Yes, for the most part. See [Actions & Stuff](#actions--stuff).
 
-**7. Does it work with Actions & Stuff?**
+**Can I make a YSM model an NPC?**
 
-(See Known Issues above)
+Yes, as a beta feature: pick **NPC** under **Who wears it**.
 
-**8. Will other players see my model in multiplayer?**
+**Is my model uploaded anywhere?**
 
-(See Known Issues above)
+No. See [Privacy](#privacy).
+
+**Does it work on Java Edition?**
+
+No. On Java, use the Yes Steve Model mod itself.
+
+**Is it open source? Can I send a pull request?**
+
+No. The source code is kept in a private repository, and this repository only holds this README, so pull requests are not accepted. Please open an issue instead.
 
 ## License
 
